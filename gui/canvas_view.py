@@ -1,8 +1,16 @@
-"""Canvas widget for drawing and animating campus routes."""
+"Canvas widget for drawing and animating campus routes."
 
 import tkinter as tk
 from typing import List
+from math import cos, hypot, radians
 
+
+INK = "#203735"
+MUTED = "#526d62"
+CANVAS = "#edf2e9"
+ROUTE = "#086c58"
+START = "#087d67"
+GOAL = "#b54a32"
 from core.graph import Graph
 
 

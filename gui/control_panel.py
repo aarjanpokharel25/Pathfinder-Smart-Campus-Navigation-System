@@ -1,8 +1,13 @@
-"""Tkinter controls for route search and map editing."""
+"Tkinter controls for route search and map editing."
 
 import tkinter as tk
 from typing import Tuple
+from tkinter import ttk
 
+
+INK = "#203735"
+MUTED = "#526d62"
+PAPER = "#fbfdf9"
 
 class ControlPanel(tk.Frame):
     """Provide route-selection and campus-map editing controls."""
