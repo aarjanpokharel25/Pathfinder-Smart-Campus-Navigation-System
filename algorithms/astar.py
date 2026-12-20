@@ -1,36 +1,26 @@
-"""A* shortest-path search with a Euclidean distance heuristic."""
-
-import heapq
-import math
-import time
-from typing import List, Tuple
-
-from core.graph import Graph
-from core.location import Location
+"A* shortest-path search with a Euclidean distance heuristic."
 
 
-class AStar:
-    """Find a shortest route using A* search."""
+from algorithms.dijkstra import _search
+from core.location import straight_line_m
+from core.path import RoutingProfile
 
-    def _heuristic(self, location: Location, goal: Location) -> float:
-        """Estimate distance between locations using Euclidean distance."""
-        # TODO: Calculate the straight-line distance from their coordinates.
-        raise NotImplementedError
 
-    def find_path(
-        self, graph: Graph, start_id: str, goal_id: str
-    ) -> Tuple[List[str], float, int, float]:
-        """Search for a shortest route in a weighted graph.
+def astar(graph, start, goal, profile=RoutingProfile()):
+    if goal not in graph.locations:
+        raise ValueError("Start and destination must be on the map.")
+    target = graph.locations[goal]
 
-        Args:
-            graph: Campus graph to search.
-            start_id: Identifier of the starting location.
-            goal_id: Identifier of the destination.
+    def heuristic(node_id):
+        node = graph.locations[node_id]
+        rise = target.elevation_m - node.elevation_m
+        # Any route must cover the direct distance and at least the net elevation change.
+        return (straight_line_m(node, target) + profile.uphill_penalty * max(0, rise)
+                + profile.downhill_penalty * max(0, -rise))
 
-        Returns:
-            A tuple of (path location IDs, total distance, nodes explored,
-            execution time in seconds).
-        """
-        # TODO: Use heapq, the Euclidean heuristic, and time.perf_counter().
-        # Skip blocked paths and count explored nodes.
-        raise NotImplementedError
+    return _search(graph, start, goal, profile, heuristic)
+
+
+def find_path(graph, start, goal, profile=RoutingProfile()):
+    """Return (location IDs, distance in metres, explored count, seconds)."""
+    return astar(graph, start, goal, profile).as_tuple(start)
