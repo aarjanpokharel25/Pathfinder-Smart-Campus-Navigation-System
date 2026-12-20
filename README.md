@@ -81,3 +81,4 @@ From the project root:
 python main.py
 python -m unittest discover -s tests
 ```
+.
