@@ -1,4 +1,4 @@
-"""Main Tkinter application window."""
+"Main Tkinter application window."
 
 import tkinter as tk
 
